@@ -1,0 +1,341 @@
+{
+	"fixture": 1,
+	"description": "答えの文章が無いターン（ツールだけで中断など）や空の質問があっても一覧が開く: 空の copy を出さない。自分の発言も枠で開き、記号や改行は打ったまま出る",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"height": 760,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "history",
+				"session": "aaaaaaaa-1111-2222-3333-444444444444",
+				"title": "仕事のセッション",
+				"total": 3,
+				"turns": [
+					{
+						"a": "最初の答え",
+						"q": "# 見出しではない\n- 箇条書きでもない\n    字下げ *強調なし*\n\n2 段落目 <b> [x](y)"
+					},
+					{
+						"a": "",
+						"q": "途中で止めた依頼"
+					},
+					{
+						"a": "\t",
+						"q": "​"
+					}
+				]
+			},
+			{
+				"auto": {
+					"effort": true,
+					"model": true
+				},
+				"display": "card",
+				"effort": "high",
+				"kind": "settings",
+				"model": "opus"
+			},
+			{
+				"at": 1767258000000,
+				"attach": {
+					"kind": "code",
+					"session": "aaaaaaaa-1111-2222-3333-444444444444",
+					"title": "仕事のセッション"
+				},
+				"conv": "c2",
+				"cwd": "/Users/dupin/proj",
+				"hidden": false,
+				"kind": "current"
+			},
+			{
+				"at": 1767258000000,
+				"kind": "seen"
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							}
+						],
+						"detail": {
+							"markdown": "（答えの本文なし）"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-h2-a",
+						"subtitle": "（答えの本文なし）",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							}
+						],
+						"detail": {
+							"markdown": "（本文なし）"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-h2-q",
+						"subtitle": "（本文なし）",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							}
+						],
+						"detail": {
+							"markdown": "（答えの本文なし）"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-h1-a",
+						"subtitle": "（答えの本文なし）",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "途中で止めた依頼",
+								"title": "質問をコピー"
+							}
+						],
+						"detail": {
+							"markdown": "途中で止めた依頼"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-h1-q",
+						"subtitle": "途中で止めた依頼",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "最初の答え",
+								"title": "答えをコピー"
+							}
+						],
+						"detail": {
+							"markdown": "最初の答え"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-h0-a",
+						"subtitle": "最初の答え",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "# 見出しではない\n- 箇条書きでもない\n    字下げ *強調なし*\n\n2 段落目 <b> [x](y)",
+								"title": "質問をコピー"
+							}
+						],
+						"detail": {
+							"markdown": "\\# 見出しではない\\\n\\- 箇条書きでもない\\\n    字下げ \\*強調なし\\*\n\n2 段落目 \\<b\\> \\[x\\]\\(y\\)"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-h0-q",
+						"subtitle": "# 見出しではない - 箇条書きでもない 字下げ *強調なし* 2 段落目 <b> [x](y)",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "loadSessions",
+									"data": null
+								},
+								"title": "別のセッションに接続"
+							}
+						],
+						"icon": "assets/link.svg",
+						"id": "p-attached",
+						"subtitle": "Claude Code · ~/proj",
+						"title": "接続中: 仕事のセッション"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "loadSessions",
+									"data": null
+								},
+								"title": "セッションを選ぶ"
+							}
+						],
+						"icon": "assets/connect.svg",
+						"id": "p-connect",
+						"subtitle": "Dupin のチャットや Claude Code のセッションを選び、その続きとして聞く",
+						"title": "過去のセッションに接続…"
+					},
+					{
+						"accessories": [
+							{
+								"text": "自動入力"
+							}
+						],
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "effort"
+									},
+									"view": "pick"
+								},
+								"title": "エフォートを選ぶ"
+							}
+						],
+						"icon": "assets/effort.svg",
+						"id": "p-effort",
+						"subtitle": "↩ で切り替え",
+						"title": "エフォート: high"
+					},
+					{
+						"accessories": [
+							{
+								"text": "自動入力"
+							}
+						],
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "model"
+									},
+									"view": "pick"
+								},
+								"title": "モデルを選ぶ"
+							}
+						],
+						"icon": "assets/model.svg",
+						"id": "p-model",
+						"subtitle": "↩ で切り替え",
+						"title": "モデル: Opus"
+					}
+				],
+				"selected": 0,
+				"storage": [
+					{
+						"kind": "history",
+						"session": "aaaaaaaa-1111-2222-3333-444444444444",
+						"title": "仕事のセッション",
+						"total": 3,
+						"turns": [
+							{
+								"a": "最初の答え",
+								"q": "# 見出しではない\n- 箇条書きでもない\n    字下げ *強調なし*\n\n2 段落目 <b> [x](y)"
+							},
+							{
+								"a": "",
+								"q": "途中で止めた依頼"
+							},
+							{
+								"a": "\t",
+								"q": "​"
+							}
+						]
+					},
+					{
+						"auto": {
+							"effort": true,
+							"model": true
+						},
+						"display": "card",
+						"effort": "high",
+						"kind": "settings",
+						"model": "opus"
+					},
+					{
+						"at": 1767258000000,
+						"attach": {
+							"kind": "code",
+							"session": "aaaaaaaa-1111-2222-3333-444444444444",
+							"title": "仕事のセッション"
+						},
+						"conv": "c2",
+						"cwd": "/Users/dupin/proj",
+						"hidden": false,
+						"kind": "current"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen",
+						"tok": "p"
+					}
+				]
+			}
+		},
+		{
+			"select": 5,
+			"expect": {
+				"selected": 5
+			}
+		}
+	]
+}

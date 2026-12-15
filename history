@@ -19,11 +19,21 @@ HOME = os.path.expanduser("~")
 PROJECTS = os.path.join(HOME, ".claude", "projects")
 CHATS = os.path.join(HOME, ".local", "state", "dupin-claude")
 LIST_LIMIT = 40
+# Claude Code は一覧に出すのは新しい 30 件でも、検索では古いものまで当てたいので多めに出す
+CODE_LIMIT = 150
+# 検索用の本文（質問の冒頭を並べたもの）。storage の 1 レコードは 1 MiB までで、拡張は読むたびに
+# 全レコードを受け取るので、1 件あたりを短くして全体を 200 KiB ほどに収める
+SEARCH_Q = 120
+SEARCH_TEXT = 400
 HEAD_BYTES = 512 * 1024
 TAIL_BYTES = 3 * 1024 * 1024
 SHOW_TURNS = 20
 MAX_Q = 2000
 MAX_A = 6000
+# 一覧の結果をファイルごとに覚えておく（2026-12-15）。毎回すべてのセッションを読んで解析すると約 1 秒かかり、
+# その間 Dupin の画面が待つ。更新時刻とサイズが同じファイルは読み直さない。作り方を変えたら VERSION を上げる
+CACHE = os.path.join(HOME, ".cache", "dupin-claude", "history-list.json")
+CACHE_VERSION = 1
 
 
 def alias(model):
@@ -73,6 +83,21 @@ def assistant_text(d):
     return text.strip() or None
 
 
+def search_text(questions):
+    """検索用に、質問の冒頭を重複なしで並べる。"""
+    seen, parts, size = set(), [], 0
+    for q in questions:
+        q = " ".join(q.split())[:SEARCH_Q]
+        if not q or q in seen:
+            continue
+        seen.add(q)
+        parts.append(q)
+        size += len(q) + 1
+        if size >= SEARCH_TEXT:
+            break
+    return " ".join(parts)[:SEARCH_TEXT]
+
+
 def settings_from(d, found):
     """行の中のモデル・エフォートを拾う（後に出たもので上書き）。"""
     model = (d.get("message") or {}).get("model") or d.get("model")
@@ -94,38 +119,92 @@ def read_head_tail(path):
     return head, tail
 
 
+def scan(path, st):
+    """1 つのセッションファイルから一覧用の情報を作る（一覧に出さないものは None）。"""
+    head, tail = read_head_tail(path)
+    info = {"session": os.path.basename(path)[:-6], "updated": int(st.st_mtime * 1000)}
+    first_q = None
+    questions = []
+    for d in lines_of(head):
+        if d.get("entrypoint") == "sdk-cli":
+            return None
+        info.setdefault("cwd", d.get("cwd")) if d.get("cwd") else None
+        q = human_text(d)
+        if q is not None:
+            questions.append(q)
+            first_q = first_q or q
+    if not info.get("cwd") or first_q is None:
+        return None
+    found = {}
+    title = None
+    for d in lines_of(tail):
+        settings_from(d, found)
+        if d.get("type") == "ai-title" and d.get("aiTitle"):
+            title = d["aiTitle"]
+        if d.get("type") == "custom-title" and d.get("customTitle"):
+            title = d["customTitle"]
+        if tail is not head:
+            q = human_text(d)
+            if q is not None:
+                questions.append(q)
+    info["title"] = title or first_q.splitlines()[0][:80]
+    info["model"] = alias(found.get("model"))
+    info["effort"] = found.get("effort", "default")
+    # 新しい質問から並べる（最近やっていたことで探すことが多い）
+    info["text"] = search_text(questions[:1] + questions[:0:-1])
+    return info
+
+
+def load_cache():
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            data = json.load(f)
+        if data.get("version") == CACHE_VERSION and isinstance(data.get("files"), dict):
+            return data["files"]
+    except (OSError, ValueError, AttributeError):
+        pass
+    return {}
+
+
+def save_cache(entries):
+    # 途中まで書いたファイルを次回読まないよう、別名で書いてから置き換える。書けなくても一覧は出す
+    try:
+        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+        tmp = "%s.%d.tmp" % (CACHE, os.getpid())
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"version": CACHE_VERSION, "files": entries}, f, ensure_ascii=False)
+        os.replace(tmp, CACHE)
+    except OSError:
+        pass
+
+
 def code_sessions():
-    files = [p for p in glob.glob(os.path.join(PROJECTS, "*", "*.jsonl"))]
-    files.sort(key=os.path.getmtime, reverse=True)
-    out = []
-    for path in files:
-        if len(out) >= LIST_LIMIT:
-            break
-        head, tail = read_head_tail(path)
-        info = {"session": os.path.basename(path)[:-6], "updated": int(os.path.getmtime(path) * 1000)}
-        first_q = None
-        sdk = False
-        for d in lines_of(head):
-            if d.get("entrypoint") == "sdk-cli":
-                sdk = True
-                break
-            info.setdefault("cwd", d.get("cwd")) if d.get("cwd") else None
-            if first_q is None:
-                first_q = human_text(d)
-        if sdk or not info.get("cwd") or first_q is None:
+    files = []
+    for path in glob.glob(os.path.join(PROJECTS, "*", "*.jsonl")):
+        try:
+            files.append((path, os.stat(path)))
+        except OSError:
             continue
-        found = {}
-        title = None
-        for d in lines_of(tail):
-            settings_from(d, found)
-            if d.get("type") == "ai-title" and d.get("aiTitle"):
-                title = d["aiTitle"]
-            if d.get("type") == "custom-title" and d.get("customTitle"):
-                title = d["customTitle"]
-        info["title"] = title or first_q.splitlines()[0][:80]
-        info["model"] = alias(found.get("model"))
-        info["effort"] = found.get("effort", "default")
-        out.append(info)
+    files.sort(key=lambda x: x[1].st_mtime, reverse=True)
+    old = load_cache()
+    entries = {}
+    out = []
+    for path, st in files:
+        if len(out) >= CODE_LIMIT:
+            break
+        hit = old.get(path)
+        if isinstance(hit, list) and len(hit) == 3 and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
+            info = hit[2]
+        else:
+            try:
+                info = scan(path, st)
+            except OSError:
+                continue
+        entries[path] = [st.st_mtime_ns, st.st_size, info]
+        if info:
+            out.append(info)
+    if entries != old:
+        save_cache(entries)
     return out
 
 
@@ -136,8 +215,11 @@ def dupin_chats():
         qs = sorted((int(n[:-2]) for n in os.listdir(d) if n.endswith(".q") and n[:-2].isdigit()))
         if not qs:
             continue
-        with open(os.path.join(d, "%d.q" % qs[0]), encoding="utf-8", errors="replace") as f:
-            title = (f.read().strip().splitlines() or [""])[0][:80]
+        questions = []
+        for n in qs:
+            with open(os.path.join(d, "%d.q" % n), encoding="utf-8", errors="replace") as f:
+                questions.append(f.read().strip())
+        title = (questions[0].splitlines() or [""])[0][:80]
         model, effort, cwd = "default", "default", "home"
         args = os.path.join(d, "%d.args" % qs[-1])
         if os.path.exists(args):
@@ -147,7 +229,7 @@ def dupin_chats():
                 model, effort, cwd = parts[0] or model, parts[1] or effort, parts[2] or cwd
         updated = max(os.path.getmtime(os.path.join(d, n)) for n in os.listdir(d))
         out.append({"conv": conv, "title": title, "turns": len(qs), "model": model, "effort": effort, "cwd": cwd,
-                    "updated": int(updated * 1000)})
+                    "updated": int(updated * 1000), "text": search_text(questions[:1] + questions[:0:-1])})
     out.sort(key=lambda c: c["updated"], reverse=True)
     return out[:LIST_LIMIT]
 

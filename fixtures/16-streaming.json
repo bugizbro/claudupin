@@ -1,0 +1,274 @@
+{
+	"fixture": 1,
+	"description": "待っている間、書けた分の文章（.json.part）を答えの行と同じ形で出す。まだ 1 文字も無いターンは「考え中」のまま。待ち中の Enter は案内だけ",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"height": 760,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chats": {
+				"c1/0.json": "{\"type\": \"result\", \"is_error\": false, \"result\": \"**Hi!** How can I help?\", \"session_id\": \"s1\"}",
+				"c1/0.q": "hello",
+				"c1/1.json.part": "1. **浅草寺**: 東京最古の寺院で、\n2. **東京スカイ",
+				"c1/1.json.tmp": "",
+				"c1/1.q": "東京の観光地を教えて"
+			}
+		},
+		"storage": [
+			{
+				"at": 1767257997000,
+				"conv": "c1",
+				"kind": "current"
+			},
+			{
+				"at": 1767258000000,
+				"kind": "seen"
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "回答を待っています"
+									}
+								},
+								"title": "回答を待っています"
+							}
+						],
+						"detail": {
+							"markdown": "1. **浅草寺**: 東京最古の寺院で、\n2. **東京スカイ\n\n_書いています… 3 秒_"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-t1-a",
+						"subtitle": "書いています… 3 秒",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "東京の観光地を教えて",
+								"title": "質問をコピー"
+							}
+						],
+						"detail": {
+							"markdown": "東京の観光地を教えて"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-t1-q",
+						"subtitle": "東京の観光地を教えて",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "**Hi!** How can I help?",
+								"title": "答えをコピー"
+							}
+						],
+						"detail": {
+							"markdown": "**Hi!** How can I help?"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-t0-a",
+						"subtitle": "Hi! How can I help?",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "hello",
+								"title": "質問をコピー"
+							}
+						],
+						"detail": {
+							"markdown": "hello"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-t0-q",
+						"subtitle": "hello",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "loadSessions",
+									"data": null
+								},
+								"title": "セッションを選ぶ"
+							}
+						],
+						"icon": "assets/connect.svg",
+						"id": "p-connect",
+						"subtitle": "Dupin のチャットや Claude Code のセッションを選び、その続きとして聞く",
+						"title": "過去のセッションに接続…"
+					},
+					{
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "effort"
+									},
+									"view": "pick"
+								},
+								"title": "エフォートを選ぶ"
+							}
+						],
+						"icon": "assets/effort.svg",
+						"id": "p-effort",
+						"subtitle": "↩ で切り替え",
+						"title": "エフォート: 既定"
+					},
+					{
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "model"
+									},
+									"view": "pick"
+								},
+								"title": "モデルを選ぶ"
+							}
+						],
+						"icon": "assets/model.svg",
+						"id": "p-model",
+						"subtitle": "↩ で切り替え",
+						"title": "モデル: 既定"
+					}
+				],
+				"selected": 0,
+				"storage": [
+					{
+						"at": 1767257997000,
+						"conv": "c1",
+						"kind": "current"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen",
+						"tok": "p"
+					}
+				]
+			}
+		},
+		{
+			"activate": "回答を待っています",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "hint",
+						"data": {
+							"text": "回答を待っています"
+						}
+					}
+				},
+				"toasts": [
+					"回答を待っています"
+				]
+			}
+		},
+		{
+			"query": "next one",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "send",
+									"data": {
+										"mode": "continue",
+										"prompt": "next one"
+									}
+								},
+								"title": "続けて聞く"
+							},
+							{
+								"run": {
+									"action": "send",
+									"data": {
+										"mode": "new",
+										"prompt": "next one"
+									}
+								},
+								"title": "新しい会話で聞く"
+							}
+						],
+						"icon": "assets/send.svg",
+						"id": "#0",
+						"subtitle": "↩ 続けて聞く · ⌘↩ 新しい会話で聞く",
+						"title": "next one"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"activate": "続けて聞く",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "send",
+						"data": {
+							"mode": "continue",
+							"prompt": "next one"
+						}
+					}
+				},
+				"toasts": [
+					"まだ前の回答を待っています"
+				]
+			}
+		}
+	]
+}
