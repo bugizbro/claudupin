@@ -6,7 +6,7 @@
 	"dupin": {
 		"title": "Claudupin",
 		"keyword": "cl",
-		"icon": "sf:sparkles",
+		"icon": "assets/icon.png",
 		"main": "main.js",
 		"capabilities": {
 			"exec": {
