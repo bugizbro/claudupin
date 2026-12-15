@@ -4,7 +4,7 @@
 	"private": true,
 	"type": "module",
 	"dupin": {
-		"title": "Claude",
+		"title": "Claudupin",
 		"keyword": "cl",
 		"icon": "sf:sparkles",
 		"main": "main.js",

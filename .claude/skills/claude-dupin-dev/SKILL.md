@@ -25,7 +25,7 @@ Dupin 自体の仕様は `dupin-ask` スキルの方法で、入っている版�
 
 ## 変えてはいけないもの
 
-- **パッケージ名 `claude` とフォルダ名 `claude`。** 変えると許可・storage・会話の記録・ホットキーが切れる。リポジトリ名は claude-dupin だが、パッケージ名はそのまま。
+- **パッケージ名 `claude` とフォルダ名 `claude`。** 変えると許可・storage・会話の記録・ホットキーが切れる。名前は Claudupin（GitHub は bugizbro/claudupin、表示名 `dupin.title` も Claudupin、ロゴは `docs/logo.png`。2026-12-15）だが、パッケージ名とフォルダ名は `claude` のまま。
 - **`package.json` の `capabilities`（`exec` の `program` / `args`、`files`）は必要なときだけ変える。** 変えると Dupin が許可を聞き直す。変えたら「初回に Enter で許可が要る」とユーザーに伝える。
 - **Dupin 本体には触らない。** 本体を直さないとできないこと（答えの枠の透明化など）は、そう伝えて代わりの案を出す。
 
