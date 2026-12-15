@@ -1,0 +1,66 @@
+{
+	"fixture": 1,
+	"description": "接続直後の画面: それまでの会話、接続中の見出し、自動入力のモデル・エフォート",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"window": {
+			"width": 680,
+			"scale": 2,
+			"height": 760
+		}
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "history",
+				"session": "aaaaaaaa-1111-2222-3333-444444444444",
+				"title": "仕事のセッション",
+				"total": 2,
+				"turns": [
+					{
+						"q": "最初の依頼",
+						"a": "最初の答え"
+					},
+					{
+						"q": "次の依頼",
+						"a": "**次の答え**です。\n\n- 箇条書き"
+					}
+				]
+			},
+			{
+				"kind": "settings",
+				"model": "opus",
+				"effort": "high",
+				"display": "card",
+				"auto": {
+					"model": true,
+					"effort": true
+				}
+			},
+			{
+				"kind": "current",
+				"conv": "c2",
+				"cwd": "/Users/dupin/proj",
+				"at": 1767258000000,
+				"hidden": false,
+				"attach": {
+					"kind": "code",
+					"session": "aaaaaaaa-1111-2222-3333-444444444444",
+					"title": "仕事のセッション"
+				}
+			},
+			{
+				"kind": "seen",
+				"at": 1767258000000
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"selected": 0
+			}
+		}
+	]
+}

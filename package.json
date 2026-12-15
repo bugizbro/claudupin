@@ -1,0 +1,63 @@
+{
+	"name": "claude",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"dupin": {
+		"title": "Claude",
+		"keyword": "cl",
+		"icon": "sf:sparkles",
+		"main": "main.js",
+		"capabilities": {
+			"exec": {
+				"chat": {
+					"program": "/Users/bim/.config/dupin/extensions/claude/ask",
+					"args": [
+						"--",
+						"{conv}",
+						"{n}",
+						"{session}",
+						"{prompt}",
+						"{model}",
+						"{effort}",
+						"{cwd}",
+						"{fork}"
+					],
+					"output": true
+				},
+				"history-list": {
+					"program": "/Users/bim/.config/dupin/extensions/claude/history",
+					"args": [
+						"list"
+					],
+					"output": true,
+					"outputBytes": 1048576
+				},
+				"history-show": {
+					"program": "/Users/bim/.config/dupin/extensions/claude/history",
+					"args": [
+						"--",
+						"show",
+						"{session}"
+					],
+					"output": true,
+					"outputBytes": 1048576
+				}
+			},
+			"files": {
+				"chats": {
+					"kind": "directory",
+					"path": "~/.local/state/dupin-claude",
+					"access": [
+						"read",
+						"list"
+					]
+				}
+			},
+			"storage": {
+				"quotaBytes": 1048576
+			}
+		},
+		"match": "words"
+	}
+}

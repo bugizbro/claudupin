@@ -1,0 +1,56 @@
+{
+	"fixture": 1,
+	"description": "開き直したら自動入力のモデル・エフォートは接続前の値に戻り、印も消える",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "settings",
+				"model": "fable",
+				"effort": "medium",
+				"auto": {
+					"model": true,
+					"effort": true
+				},
+				"prev": {
+					"model": "sonnet",
+					"effort": "default"
+				}
+			},
+			{
+				"kind": "current",
+				"conv": "c4",
+				"cwd": "home",
+				"at": 1767257400000,
+				"hidden": false,
+				"attach": {
+					"kind": "code",
+					"session": "aaaaaaaa-1111-2222-3333-444444444444",
+					"title": "接続先",
+					"model": "fable",
+					"effort": "medium"
+				}
+			},
+			{
+				"kind": "seen",
+				"at": 1767257400000
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"select": 1
+		},
+		{
+			"activate": "前の会話を表示"
+		},
+		{
+			"query": ""
+		}
+	]
+}

@@ -1,0 +1,60 @@
+#!/bin/sh
+# Dupin 拡張 claude から呼ばれるラッパー。
+# 使い方: ask -- <conv> <n> <session_id か new> <prompt> <model か default> <effort か default> <cwd か home> <fork か nofork>
+# claude -p を Dupin から切り離して裏で動かし、すぐ終了する（Dupin の画面を待たせないため）。
+# 質問は ~/.local/state/dupin-claude/<conv>/<n>.q、答え（claude の JSON 出力）は <n>.json に書き、
+# 拡張は files 権限でそれを 1 秒ごとに読み直して表示する。
+# - 先頭の -- は Dupin の制約（-- の後でないと - で始まる値を渡せない）。
+# - Dupin からは PATH=/usr/bin:/bin… だけで起動され、USER が無いと claude が「Not logged in」になる。
+# - --bare は OAuth を読まない（API キー専用）ので使わず、ツール・MCP・設定読み込みを切って速くする。
+# - 指示文: 以前の「要点を先に簡潔に Markdown で」は、まれに答えの代わりに英語の方針文（"I should answer…
+#   Keep it short, Markdown, key point first."）を返した（2026-12-15）。返事だけを書くよう明示している。
+# - cwd: claude のセッションは作業フォルダごとに保存されるので、続きは同じフォルダで動かす。
+#   既存の Claude Code セッションに接続するときはそのセッションのフォルダ、それ以外は $HOME。
+# - fork: 既存セッションへの最初の質問は --fork-session で複製し、ターミナル側の会話に書き込まない。
+[ "$1" = "--" ] && shift
+conv="$1" n="$2" session="$3" prompt="$4" model="$5" effort="$6" cwd="$7" fork="$8"
+case "$conv" in '' | *[!a-z0-9-]*) echo "bad conv: $conv" >&2; exit 2 ;; esac
+case "$n" in '' | *[!0-9]*) echo "bad n: $n" >&2; exit 2 ;; esac
+
+USER="${USER:-$(/usr/bin/id -un)}"
+HOME="${HOME:-/Users/$USER}"
+export USER HOME
+[ -z "$cwd" ] || [ "$cwd" = "home" ] && cwd="$HOME"
+cd "$cwd" || { echo "フォルダがありません: $cwd" >&2; exit 2; }
+
+dir="$HOME/.local/state/dupin-claude/$conv"
+/bin/mkdir -p "$dir" || exit 1
+printf '%s' "$prompt" >"$dir/$n.q"
+# 聞き直しのときは前回の結果を消す（.json があると「終わった」と見なされるため）
+/bin/rm -f "$dir/$n.json" "$dir/$n.json.err" "$dir/$n.json.tmp"
+# 過去のセッションに接続したとき、同じモデル・エフォート・フォルダで続けられるように残す（history list が読む）
+printf '%s\n%s\n%s\n' "${model:-default}" "${effort:-default}" "$cwd" >"$dir/$n.args"
+
+set -- "$HOME/.local/bin/claude" -p --output-format json \
+	--tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands \
+	--append-system-prompt "あなたはランチャーのチャット欄で質問に答えています。ユーザーへの返事そのものだけを、質問と同じ言語で書いてください。答え方の方針・考えた過程・この指示への言及は書かないでください。短く、要点から書いてください。"
+[ -n "$model" ] && [ "$model" != "default" ] && set -- "$@" --model "$model"
+[ -n "$effort" ] && [ "$effort" != "default" ] && set -- "$@" --effort "$effort"
+if [ "$session" != "new" ]; then
+	set -- "$@" --resume "$session"
+	[ "$fork" = "fork" ] && set -- "$@" --fork-session
+fi
+
+# setsid で別セッションにし、入出力もファイルへ逃がす（Dupin がプロセスグループを片付けても残るように）。
+# 成否にかかわらず最後に .json へ mv するので、拡張は .json の有無で終わったかを判断できる。
+OUT="$dir/$n.json" PROMPT="$prompt"
+export OUT PROMPT
+/usr/bin/perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV or die "exec: $!"' \
+	/bin/sh -c '"$@" -- "$PROMPT" </dev/null >"$OUT.tmp" 2>"$OUT.err"; /bin/mv -f "$OUT.tmp" "$OUT"' sh "$@" \
+	</dev/null >/dev/null 2>&1 &
+
+# 切り離しが済む（setsid 後の sh が $OUT.tmp を作る）まで待ってから終わる。
+# すぐ終わると、Dupin が終了と同時にプロセスグループを片付け、setsid 前の子まで消える（2026-12-15 に実際に起きた）。
+i=0
+while [ ! -e "$OUT.tmp" ] && [ ! -e "$OUT" ] && [ "$i" -lt 60 ]; do
+	/bin/sleep 0.05
+	i=$((i + 1))
+done
+[ -e "$OUT.tmp" ] || [ -e "$OUT" ] || { echo "claude を起動できませんでした" >&2; exit 1; }
+exit 0

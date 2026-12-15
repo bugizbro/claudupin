@@ -1,0 +1,38 @@
+{
+	"fixture": 1,
+	"description": "新しく聞くと claude を起動して入力欄を空にした一覧へ",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "chat",
+				"status": 0,
+				"stdout": "",
+				"args": [
+					"--",
+					"mjv7s800",
+					"0",
+					"new",
+					"hello",
+					"default",
+					"default",
+					"home",
+					"nofork"
+				]
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"query": "hello"
+		},
+		{
+			"activate": "聞く"
+		}
+	]
+}

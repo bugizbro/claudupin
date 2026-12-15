@@ -1,0 +1,52 @@
+{
+	"fixture": 1,
+	"description": "答えが揃った会話に続けて聞くと前の session で起動",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "current",
+				"conv": "c1",
+				"at": 1767257995000
+			},
+			{
+				"kind": "seen",
+				"at": 1767258000000
+			}
+		],
+		"exec": [
+			{
+				"profile": "chat",
+				"status": 0,
+				"stdout": "",
+				"args": [
+					"--",
+					"c1",
+					"1",
+					"s1",
+					"follow",
+					"default",
+					"default",
+					"home",
+					"nofork"
+				]
+			}
+		],
+		"files": {
+			"chats": {
+				"c1/0.q": "hello",
+				"c1/0.json": "{\"type\": \"result\", \"is_error\": false, \"result\": \"Hi\", \"session_id\": \"s1\"}"
+			}
+		}
+	},
+	"steps": [
+		{
+			"query": "follow"
+		},
+		{
+			"activate": "続けて聞く"
+		}
+	]
+}

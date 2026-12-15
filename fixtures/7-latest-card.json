@@ -1,0 +1,44 @@
+{
+	"fixture": 1,
+	"description": "最新の答えは枠で全文、前のやり取りは 1 行にまとめる",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"window": {
+			"width": 680,
+			"scale": 2,
+			"height": 700
+		}
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "current",
+				"conv": "c1",
+				"cwd": "home",
+				"at": 1767257995000
+			},
+			{
+				"kind": "settings",
+				"model": "default",
+				"effort": "default"
+			},
+			{
+				"kind": "seen",
+				"at": 1767258000000
+			}
+		],
+		"files": {
+			"chats": {
+				"c1/0.q": "最初の質問",
+				"c1/0.json": "{\"is_error\": false, \"result\": \"\\u6700\\u521d\\u306e\\u7b54\\u3048\\u3067\\u3059\\u3002\", \"session_id\": \"s1\"}",
+				"c1/1.q": "rebase と merge の違いは？",
+				"c1/1.json": "{\"is_error\": false, \"result\": \"## 結論\\n\\n**rebase** は履歴を一直線にし、`merge` は分岐を残します。\\n\\n- rebase: コミットを付け替える。共有ブランチでは避ける\\n- merge: マージコミットができる。履歴が正直に残る\\n\\n```sh\\ngit rebase main\\n```\\n\\n詳しくは [公式](https://git-scm.com) を参照してください。とても長い行の折り返しを確かめるための文章です。とても長い行の折り返しを確かめるための文章です。\", \"session_id\": \"s1\"}"
+			}
+		}
+	},
+	"steps": [
+		{
+			"query": ""
+		}
+	]
+}
