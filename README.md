@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="Claudupin の画面" width="620">
+  <img src="docs/demo.gif" alt="質問を打って、答えが書けた分から表示されるまで" width="720">
 </p>
 
 ## 特長
@@ -27,6 +27,17 @@
 - **モデルとエフォートを選べる**: 選んだ値は次に開いたときも残ります
 - **API キー不要**: Claude Code のログインをそのまま使います
 - **依存なし**: `main.js` 1 枚と、macOS 標準の sh / perl / python3 のスクリプトだけ。ビルドも npm install もありません
+
+## 画面
+
+| 答え | 過去のセッションに接続 | モデルの選択 |
+| --- | --- | --- |
+| ![答えの全文が枠で開く](docs/screenshot.png) | ![過去の会話を一覧から探す](docs/sessions.png) | ![モデルを選ぶ](docs/pick.png) |
+
+上のデモと画像は、実機の録画ではなく `dupin ext render`（Dupin のテスト用の描画）で描いた画面をつないだものです。行のアイコンはこの描画には出ません。
+
+> [!TIP]
+> 並び順は、パネルを画面の下に置く設定（`config.jsonc` の `"position": "bottom"`）に合わせています。入力欄に近い行ほど新しく、見出しはグループの外側に来ます。上の画像は既定の位置（上）で描いたものなので、実際には上下が逆に見えます。
 
 ## 必要なもの
 
