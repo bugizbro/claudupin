@@ -1,0 +1,65 @@
+{
+	"fixture": 1,
+	"description": "前の会話を表示すると、続けて聞ける",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "current",
+				"conv": "c1",
+				"cwd": "home",
+				"at": 1767257400000
+			},
+			{
+				"kind": "seen",
+				"at": 1767257400000
+			}
+		],
+		"files": {
+			"chats": {
+				"c1/0.q": "前の質問",
+				"c1/0.json": "{\"is_error\": false, \"result\": \"前の答え\", \"session_id\": \"s1\"}"
+			}
+		},
+		"exec": [
+			{
+				"profile": "chat",
+				"args": [
+					"--",
+					"c1",
+					"1",
+					"s1",
+					"続き",
+					"default",
+					"default",
+					"home",
+					"nofork"
+				],
+				"status": 0,
+				"stdout": ""
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"select": 1
+		},
+		{
+			"activate": "前の会話を表示"
+		},
+		{
+			"query": ""
+		},
+		{
+			"query": "続き"
+		},
+		{
+			"activate": "続けて聞く"
+		}
+	]
+}

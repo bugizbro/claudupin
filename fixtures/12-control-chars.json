@@ -1,0 +1,47 @@
+{
+	"fixture": 1,
+	"description": "答えにタブ・CR・ゼロ幅文字が入っていても一覧が壊れない",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "history",
+				"session": "aaaaaaaa-1111-2222-3333-444444444444",
+				"title": "タブ入り",
+				"total": 1,
+				"turns": [
+					{
+						"q": "質問\tタブ",
+						"a": "コード例:\n\n```go\nfunc main() {\n\tfmt.Println(\"hi\")\n}\n```\n\n終わり​。\r\n"
+					}
+				]
+			},
+			{
+				"kind": "current",
+				"conv": "c3",
+				"cwd": "home",
+				"at": 1767258000000,
+				"hidden": false,
+				"attach": {
+					"kind": "code",
+					"session": "aaaaaaaa-1111-2222-3333-444444444444",
+					"title": "タブ入り"
+				}
+			},
+			{
+				"kind": "seen",
+				"at": 1767258000000
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"selected": 0
+			}
+		}
+	]
+}

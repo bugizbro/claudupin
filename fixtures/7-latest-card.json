@@ -1,0 +1,226 @@
+{
+	"fixture": 1,
+	"description": "会話は自分の発言の行と Claude の発言の行に分かれ、最新の答えが最初に選ばれて枠で全文。前の答えも選択を合わせるとその場で枠が開く",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"height": 700,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chats": {
+				"c1/0.json": "{\"is_error\": false, \"result\": \"\\u6700\\u521d\\u306e\\u7b54\\u3048\\u3067\\u3059\\u3002\", \"session_id\": \"s1\"}",
+				"c1/0.q": "最初の質問",
+				"c1/1.json": "{\"is_error\": false, \"result\": \"## 結論\\n\\n**rebase** は履歴を一直線にし、`merge` は分岐を残します。\\n\\n- rebase: コミットを付け替える。共有ブランチでは避ける\\n- merge: マージコミットができる。履歴が正直に残る\\n\\n```sh\\ngit rebase main\\n```\\n\\n詳しくは [公式](https://git-scm.com) を参照してください。とても長い行の折り返しを確かめるための文章です。とても長い行の折り返しを確かめるための文章です。\", \"session_id\": \"s1\"}",
+				"c1/1.q": "rebase と merge の違いは？"
+			}
+		},
+		"storage": [
+			{
+				"at": 1767257995000,
+				"conv": "c1",
+				"cwd": "home",
+				"kind": "current"
+			},
+			{
+				"effort": "default",
+				"kind": "settings",
+				"model": "default"
+			},
+			{
+				"at": 1767258000000,
+				"kind": "seen"
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "## 結論\n\n**rebase** は履歴を一直線にし、`merge` は分岐を残します。\n\n- rebase: コミットを付け替える。共有ブランチでは避ける\n- merge: マージコミットができる。履歴が正直に残る\n\n```sh\ngit rebase main\n```\n\n詳しくは [公式](https://git-scm.com) を参照してください。とても長い行の折り返しを確かめるための文章です。とても長い行の折り返しを確かめるための文章です。",
+								"title": "答えをコピー"
+							}
+						],
+						"detail": {
+							"markdown": "## 結論\n\n**rebase** は履歴を一直線にし、`merge` は分岐を残します。\n\n- rebase: コミットを付け替える。共有ブランチでは避ける\n- merge: マージコミットができる。履歴が正直に残る\n\n```sh\ngit rebase main\n```\n\n詳しくは [公式](https://git-scm.com) を参照してください。とても長い行の折り返しを確かめるための文章です。とても長い行の折り返しを確かめるための文章です。"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-t1-a",
+						"subtitle": "結論 rebase は履歴を一直線にし、merge は分岐を残します。 rebase: コミットを付け替える。共有ブランチでは避ける merge: マージコミットができる。履歴が正直に残る git rebase main 詳しくは 公式 を参照してください。とても長い行の折り返しを確かめるための文章です。とても長い行の折り返しを確かめるための文章です。",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "rebase と merge の違いは？",
+								"title": "質問をコピー"
+							}
+						],
+						"detail": {
+							"markdown": "rebase と merge の違いは？"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-t1-q",
+						"subtitle": "rebase と merge の違いは？",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "最初の答えです。",
+								"title": "答えをコピー"
+							}
+						],
+						"detail": {
+							"markdown": "最初の答えです。"
+						},
+						"icon": "assets/claude.svg",
+						"id": "p-t0-a",
+						"subtitle": "最初の答えです。",
+						"title": "Claude"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で続けて聞けます（⌘↩ で答えをコピー）"
+									}
+								},
+								"title": "続けて聞くには質問を入力"
+							},
+							{
+								"copy": "最初の質問",
+								"title": "質問をコピー"
+							}
+						],
+						"detail": {
+							"markdown": "最初の質問"
+						},
+						"icon": "assets/me.svg",
+						"id": "p-t0-q",
+						"subtitle": "最初の質問",
+						"title": "自分"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "loadSessions",
+									"data": null
+								},
+								"title": "セッションを選ぶ"
+							}
+						],
+						"icon": "assets/connect.svg",
+						"id": "p-connect",
+						"subtitle": "Dupin のチャットや Claude Code のセッションを選び、その続きとして聞く",
+						"title": "過去のセッションに接続…"
+					},
+					{
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "effort"
+									},
+									"view": "pick"
+								},
+								"title": "エフォートを選ぶ"
+							}
+						],
+						"icon": "assets/effort.svg",
+						"id": "p-effort",
+						"subtitle": "↩ で切り替え",
+						"title": "エフォート: 既定"
+					},
+					{
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "model"
+									},
+									"view": "pick"
+								},
+								"title": "モデルを選ぶ"
+							}
+						],
+						"icon": "assets/model.svg",
+						"id": "p-model",
+						"subtitle": "↩ で切り替え",
+						"title": "モデル: 既定"
+					}
+				],
+				"selected": 0,
+				"storage": [
+					{
+						"at": 1767257995000,
+						"conv": "c1",
+						"cwd": "home",
+						"kind": "current"
+					},
+					{
+						"effort": "default",
+						"kind": "settings",
+						"model": "default"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen",
+						"tok": "p"
+					}
+				]
+			}
+		},
+		{
+			"select": 2,
+			"expect": {
+				"selected": 2
+			}
+		}
+	]
+}

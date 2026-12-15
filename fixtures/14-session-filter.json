@@ -1,0 +1,410 @@
+{
+	"fixture": 1,
+	"description": "過去のセッションのページで打った文字で絞る: タイトル・フォルダ・質問の本文から探し、空白区切りはすべて含むもの。合わなければ空",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "history-list",
+				"status": 0,
+				"stdout": "{\"chats\": [{\"conv\": \"oldchat\", \"title\": \"前のチャット\", \"turns\": 1, \"model\": \"haiku\", \"effort\": \"low\", \"cwd\": \"/Users/dupin\", \"updated\": 1767254400000, \"text\": \"前のチャット デザインの相談\"}], \"code\": [{\"session\": \"aaaaaaaa-1111-2222-3333-444444444444\", \"cwd\": \"/Users/dupin/proj\", \"title\": \"仕事のセッション\", \"model\": \"opus\", \"effort\": \"high\", \"updated\": 1767257940000, \"text\": \"最初の依頼 ビルドが落ちる原因を調べて\"}, {\"session\": \"bbbbbbbb-1111-2222-3333-444444444444\", \"cwd\": \"/Users/dupin/mappinger\", \"title\": \"AIデザインっぽい箇所\", \"model\": \"fable\", \"effort\": \"medium\", \"updated\": 1767257000000, \"text\": \"AIっぽい見た目を直して\"}]}",
+				"stderr": ""
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "hint",
+									"data": {
+										"text": "質問を入力して Enter で聞けます"
+									}
+								},
+								"title": "質問を入力"
+							}
+						],
+						"icon": "assets/new.svg",
+						"id": "mjv7s800-new",
+						"subtitle": "質問を入力して Enter",
+						"title": "新しい会話"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "loadSessions",
+									"data": null
+								},
+								"title": "セッションを選ぶ"
+							}
+						],
+						"icon": "assets/connect.svg",
+						"id": "mjv7s800-connect",
+						"subtitle": "Dupin のチャットや Claude Code のセッションを選び、その続きとして聞く",
+						"title": "過去のセッションに接続…"
+					},
+					{
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "effort"
+									},
+									"view": "pick"
+								},
+								"title": "エフォートを選ぶ"
+							}
+						],
+						"icon": "assets/effort.svg",
+						"id": "mjv7s800-effort",
+						"subtitle": "↩ で切り替え",
+						"title": "エフォート: 既定"
+					},
+					{
+						"actions": [
+							{
+								"push": {
+									"state": {
+										"what": "model"
+									},
+									"view": "pick"
+								},
+								"title": "モデルを選ぶ"
+							}
+						],
+						"icon": "assets/model.svg",
+						"id": "mjv7s800-model",
+						"subtitle": "↩ で切り替え",
+						"title": "モデル: 既定"
+					}
+				],
+				"selected": 0,
+				"storage": [
+					{
+						"at": 1767258000000,
+						"kind": "seen",
+						"tok": "mjv7s800"
+					}
+				]
+			}
+		},
+		{
+			"select": 1,
+			"expect": {
+				"selected": 1
+			}
+		},
+		{
+			"activate": "セッションを選ぶ",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "loadSessions",
+						"data": null
+					}
+				},
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"conv": "oldchat",
+										"cwd": "/Users/dupin",
+										"effort": "low",
+										"kind": "chat",
+										"model": "haiku",
+										"title": "前のチャット"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/chat.svg",
+						"id": "chat-oldchat",
+						"subtitle": "1 往復 · Haiku / low · 1 時間前",
+						"title": "前のチャット"
+					},
+					{
+						"actions": [],
+						"icon": "sf:chevron.down",
+						"id": "h-chat",
+						"title": "Dupin のチャット"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"kind": "code",
+										"session": "aaaaaaaa-1111-2222-3333-444444444444",
+										"title": "仕事のセッション"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/terminal.svg",
+						"id": "code-aaaaaaaa-1111-2222-3333-444444444444",
+						"subtitle": "Claude Code · ~/proj · Opus / high · 1 分前",
+						"title": "仕事のセッション"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"kind": "code",
+										"session": "bbbbbbbb-1111-2222-3333-444444444444",
+										"title": "AIデザインっぽい箇所"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/terminal.svg",
+						"id": "code-bbbbbbbb-1111-2222-3333-444444444444",
+						"subtitle": "Claude Code · ~/mappinger · Fable / medium · 17 分前",
+						"title": "AIデザインっぽい箇所"
+					},
+					{
+						"actions": [],
+						"icon": "sf:chevron.down",
+						"id": "h-code",
+						"title": "Claude Code の過去のセッション"
+					}
+				],
+				"selected": 0,
+				"storage": [
+					{
+						"chats": [
+							{
+								"conv": "oldchat",
+								"cwd": "/Users/dupin",
+								"effort": "low",
+								"model": "haiku",
+								"text": "前のチャット デザインの相談",
+								"title": "前のチャット",
+								"turns": 1,
+								"updated": 1767254400000
+							}
+						],
+						"code": [
+							{
+								"cwd": "/Users/dupin/proj",
+								"effort": "high",
+								"model": "opus",
+								"session": "aaaaaaaa-1111-2222-3333-444444444444",
+								"text": "最初の依頼 ビルドが落ちる原因を調べて",
+								"title": "仕事のセッション",
+								"updated": 1767257940000
+							},
+							{
+								"cwd": "/Users/dupin/mappinger",
+								"effort": "medium",
+								"model": "fable",
+								"session": "bbbbbbbb-1111-2222-3333-444444444444",
+								"text": "AIっぽい見た目を直して",
+								"title": "AIデザインっぽい箇所",
+								"updated": 1767257000000
+							}
+						],
+						"kind": "sessions"
+					},
+					{
+						"at": 1767258000000,
+						"kind": "seen",
+						"tok": "mjv7s800"
+					}
+				],
+				"view": {
+					"depth": 1,
+					"emptyText": "過去のセッションが見つかりませんでした",
+					"name": "sessions",
+					"title": "過去のセッションに接続",
+					"type": "list"
+				}
+			}
+		},
+		{
+			"query": "デザイン",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"conv": "oldchat",
+										"cwd": "/Users/dupin",
+										"effort": "low",
+										"kind": "chat",
+										"model": "haiku",
+										"title": "前のチャット"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/chat.svg",
+						"id": "chat-oldchat",
+						"subtitle": "前のチャット デザインの相談 · 1 往復 · Haiku / low · 1 時間前",
+						"title": "前のチャット"
+					},
+					{
+						"actions": [],
+						"icon": "sf:chevron.down",
+						"id": "h-chat",
+						"title": "Dupin のチャット"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"kind": "code",
+										"session": "bbbbbbbb-1111-2222-3333-444444444444",
+										"title": "AIデザインっぽい箇所"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/terminal.svg",
+						"id": "code-bbbbbbbb-1111-2222-3333-444444444444",
+						"subtitle": "Claude Code · ~/mappinger · Fable / medium · 17 分前",
+						"title": "AIデザインっぽい箇所"
+					},
+					{
+						"actions": [],
+						"icon": "sf:chevron.down",
+						"id": "h-code",
+						"title": "Claude Code の過去のセッション"
+					}
+				],
+				"selected": 0,
+				"view": {
+					"depth": 1,
+					"emptyText": "合うセッションがありません",
+					"name": "sessions",
+					"title": "過去のセッションに接続",
+					"type": "list"
+				}
+			}
+		},
+		{
+			"query": "ビルド PROJ",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"kind": "code",
+										"session": "aaaaaaaa-1111-2222-3333-444444444444",
+										"title": "仕事のセッション"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/terminal.svg",
+						"id": "code-aaaaaaaa-1111-2222-3333-444444444444",
+						"subtitle": "Claude Code · 最初の依頼 ビルドが落ちる原因を調べて · ~/proj · Opus / high · 1 分前",
+						"title": "仕事のセッション"
+					},
+					{
+						"actions": [],
+						"icon": "sf:chevron.down",
+						"id": "h-code",
+						"title": "Claude Code の過去のセッション"
+					}
+				],
+				"selected": 0,
+				"view": {
+					"depth": 1,
+					"emptyText": "合うセッションがありません",
+					"name": "sessions",
+					"title": "過去のセッションに接続",
+					"type": "list"
+				}
+			}
+		},
+		{
+			"query": "ｏｐｕｓ",
+			"expect": {
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "attach",
+									"data": {
+										"kind": "code",
+										"session": "aaaaaaaa-1111-2222-3333-444444444444",
+										"title": "仕事のセッション"
+									}
+								},
+								"title": "接続する"
+							}
+						],
+						"icon": "assets/terminal.svg",
+						"id": "code-aaaaaaaa-1111-2222-3333-444444444444",
+						"subtitle": "Claude Code · ~/proj · Opus / high · 1 分前",
+						"title": "仕事のセッション"
+					},
+					{
+						"actions": [],
+						"icon": "sf:chevron.down",
+						"id": "h-code",
+						"title": "Claude Code の過去のセッション"
+					}
+				],
+				"selected": 0,
+				"view": {
+					"depth": 1,
+					"emptyText": "合うセッションがありません",
+					"name": "sessions",
+					"title": "過去のセッションに接続",
+					"type": "list"
+				}
+			}
+		},
+		{
+			"query": "どこにもない語",
+			"expect": {
+				"rows": [],
+				"view": {
+					"depth": 1,
+					"emptyText": "合うセッションがありません",
+					"name": "sessions",
+					"title": "過去のセッションに接続",
+					"type": "list"
+				}
+			}
+		}
+	]
+}

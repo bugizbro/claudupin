@@ -1,0 +1,67 @@
+{
+	"fixture": 1,
+	"description": "Dupin のチャットに接続: その会話が出て、続けるとその session・モデル・フォルダで聞く",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"files": {
+			"chats": {
+				"oldchat/0.q": "前のチャット",
+				"oldchat/0.json": "{\"is_error\": false, \"result\": \"前の答え\", \"session_id\": \"s9\"}"
+			}
+		},
+		"exec": [
+			{
+				"profile": "history-list",
+				"status": 0,
+				"stdout": "{\"chats\": [{\"conv\": \"oldchat\", \"title\": \"前のチャット\", \"turns\": 1, \"model\": \"haiku\", \"effort\": \"low\", \"cwd\": \"/Users/dupin\", \"updated\": 1767254400000}], \"code\": [{\"session\": \"aaaaaaaa-1111-2222-3333-444444444444\", \"cwd\": \"/Users/dupin/proj\", \"title\": \"仕事のセッション\", \"model\": \"opus\", \"effort\": \"high\", \"updated\": 1767257940000}]}"
+			},
+			{
+				"profile": "chat",
+				"args": [
+					"--",
+					"oldchat",
+					"1",
+					"s9",
+					"その続き",
+					"haiku",
+					"low",
+					"/Users/dupin",
+					"nofork"
+				],
+				"status": 0,
+				"stdout": ""
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"select": 1
+		},
+		{
+			"activate": "セッションを選ぶ"
+		},
+		{
+			"select": 0
+		},
+		{
+			"activate": "接続する"
+		},
+		{
+			"back": true
+		},
+		{
+			"query": ""
+		},
+		{
+			"query": "その続き"
+		},
+		{
+			"activate": "続けて聞く"
+		}
+	]
+}

@@ -1,0 +1,68 @@
+{
+	"fixture": 1,
+	"description": "モデルとエフォートを選ぶと、次の質問がその値で起動する",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "chat",
+				"status": 0,
+				"stdout": "",
+				"args": [
+					"--",
+					"mjv7s800",
+					"0",
+					"new",
+					"hi",
+					"sonnet",
+					"low",
+					"home",
+					"nofork"
+				]
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"select": 3
+		},
+		{
+			"activate": "モデルを選ぶ"
+		},
+		{
+			"select": 3
+		},
+		{
+			"activate": "選ぶ"
+		},
+		{
+			"query": ""
+		},
+		{
+			"select": 2
+		},
+		{
+			"activate": "エフォートを選ぶ"
+		},
+		{
+			"select": 1
+		},
+		{
+			"activate": "選ぶ"
+		},
+		{
+			"query": ""
+		},
+		{
+			"query": "hi"
+		},
+		{
+			"activate": "聞く"
+		}
+	]
+}

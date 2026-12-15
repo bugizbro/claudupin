@@ -1,0 +1,77 @@
+{
+	"fixture": 1,
+	"description": "Claude Code のセッションに接続: 会話が出て、見出しは会話の後ろ、モデル・エフォートは自動入力、最初の質問は fork",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"exec": [
+			{
+				"profile": "history-list",
+				"status": 0,
+				"stdout": "{\"chats\": [{\"conv\": \"oldchat\", \"title\": \"前のチャット\", \"turns\": 1, \"model\": \"haiku\", \"effort\": \"low\", \"cwd\": \"/Users/dupin\", \"updated\": 1767254400000}], \"code\": [{\"session\": \"aaaaaaaa-1111-2222-3333-444444444444\", \"cwd\": \"/Users/dupin/proj\", \"title\": \"仕事のセッション\", \"model\": \"opus\", \"effort\": \"high\", \"updated\": 1767257940000}]}"
+			},
+			{
+				"profile": "history-show",
+				"args": [
+					"--",
+					"show",
+					"aaaaaaaa-1111-2222-3333-444444444444"
+				],
+				"status": 0,
+				"stdout": "{\"session\": \"aaaaaaaa-1111-2222-3333-444444444444\", \"cwd\": \"/Users/dupin/proj\", \"title\": \"仕事のセッション\", \"model\": \"opus\", \"effort\": \"high\", \"total\": 2, \"turns\": [{\"q\": \"最初の依頼\", \"a\": \"最初の答え\"}, {\"q\": \"次の依頼\", \"a\": \"**次の答え**\"}]}"
+			},
+			{
+				"profile": "chat",
+				"args": [
+					"--",
+					"mjv7s800",
+					"0",
+					"aaaaaaaa-1111-2222-3333-444444444444",
+					"続きの質問",
+					"opus",
+					"high",
+					"/Users/dupin/proj",
+					"fork"
+				],
+				"status": 0,
+				"stdout": ""
+			}
+		]
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"select": 1
+		},
+		{
+			"activate": "セッションを選ぶ"
+		},
+		{
+			"select": 2
+		},
+		{
+			"activate": "接続する"
+		},
+		{
+			"back": true
+		},
+		{
+			"query": "",
+			"expect": {
+				"selected": 0
+			}
+		},
+		{
+			"query": "続きの質問"
+		},
+		{
+			"activate": "続けて聞く"
+		},
+		{
+			"query": ""
+		}
+	]
+}

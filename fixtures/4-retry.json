@@ -1,0 +1,56 @@
+{
+	"fixture": 1,
+	"description": "失敗した質問で Enter すると同じ番号・前の session で聞き直す",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z"
+	},
+	"replies": {
+		"storage": [
+			{
+				"kind": "current",
+				"conv": "c1",
+				"at": 1767257995000
+			},
+			{
+				"kind": "seen",
+				"at": 1767258000000
+			}
+		],
+		"exec": [
+			{
+				"profile": "chat",
+				"args": [
+					"--",
+					"c1",
+					"1",
+					"s1",
+					"why?",
+					"default",
+					"default",
+					"home",
+					"nofork"
+				],
+				"status": 0,
+				"stdout": ""
+			}
+		],
+		"files": {
+			"chats": {
+				"c1/0.q": "hello",
+				"c1/0.json": "{\"is_error\": false, \"result\": \"Hi\", \"session_id\": \"s1\"}",
+				"c1/1.q": "why?"
+			}
+		}
+	},
+	"steps": [
+		{
+			"query": ""
+		},
+		{
+			"activate": "聞き直す",
+			"expect": {
+				"invalidated": true
+			}
+		}
+	]
+}
